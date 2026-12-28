@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.10,<3.15"  # onnxruntime (faster-whisper) has no wheels for 3.15 yet
 # dependencies = ["faster-whisper", "numpy"]
 # ///
 """Usage: transcribe.py <16 kHz mono wav> [model]. Prints a timestamped transcript to stdout."""

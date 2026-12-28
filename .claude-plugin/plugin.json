@@ -1,7 +1,7 @@
 {
   "name": "webeyes",
-  "version": "0.1.2",
-  "description": "Lets Claude Code watch videos: YouTube, TikTok, Instagram reels, X, Twitch, Vimeo and 1000+ sites. Transcript with timestamps plus frames.",
+  "version": "0.1.3",
+  "description": "Let Claude Code watch videos: YouTube, TikTok, Instagram reels, X, Twitch, Vimeo and 1000+ sites, as a timestamped transcript plus frames. Runs locally, no API key.",
   "author": {
     "name": "SrPirson",
     "url": "https://github.com/SrPirson"
@@ -9,7 +9,7 @@
   "homepage": "https://github.com/SrPirson/webeyes",
   "repository": "https://github.com/SrPirson/webeyes",
   "license": "MIT",
-  "keywords": ["video", "youtube", "tiktok", "instagram", "reels", "transcript", "whisper", "mcp"],
+  "keywords": ["video", "youtube", "tiktok", "instagram", "reels", "transcript", "youtube-transcript", "video-analysis", "whisper", "yt-dlp", "speech-to-text", "mcp"],
   "userConfig": {
     "cookies_browser": {
       "type": "string",

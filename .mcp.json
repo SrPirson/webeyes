@@ -2,7 +2,7 @@
   "mcpServers": {
     "webeyes": {
       "command": "uv",
-      "args": ["run", "--quiet", "--script", "${CLAUDE_PLUGIN_ROOT}/webeyes.py"],
+      "args": ["run", "--quiet", "--upgrade-package", "yt-dlp", "--script", "${CLAUDE_PLUGIN_ROOT}/webeyes.py"],
       "env": {
         "WEBEYES_COOKIES_BROWSER": "${user_config.cookies_browser}",
         "WEBEYES_WHISPER_MODEL": "${user_config.whisper_model}"

@@ -6,6 +6,7 @@
 #   "yt-dlp[default,curl-cffi]",
 #   "deno",
 #   "imageio-ffmpeg",
+#   "secretstorage; sys_platform == 'linux'",  # read Chrome cookies on Linux
 # ]
 # ///
 """webeyes: MCP server that lets Claude Code watch videos (YouTube, TikTok, Instagram, X...).
