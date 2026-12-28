@@ -1,48 +1,45 @@
-<p align="center"><img src=".claude-plugin/icon.png" alt="webeyes" width="128"></p>
+<p align="center">
+  <img src="docs/images/hero-es.jpg" alt="Con webeyes, Claude Code ve vídeos: líneas de transcripción con su minuto junto a fotogramas del tráiler de Sintel" width="100%">
+</p>
 
-<h1 align="center">webeyes</h1>
-
-<p align="center"><strong>Claude Code ve vídeos: YouTube, TikTok, reels de Instagram y más de 1000 webs, como transcripción y fotogramas.</strong></p>
+<h1 align="center">webeyes: Claude Code ya puede ver vídeos</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versi%C3%B3n-0.1.0-d97757?style=for-the-badge" alt="Versión 0.1.0">
-  <img src="https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=for-the-badge" alt="Plugin de Claude Code">
-  <img src="https://img.shields.io/badge/requiere-uv-6c6b85?style=for-the-badge" alt="Requiere uv">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-3fb950?style=for-the-badge" alt="Licencia MIT"></a>
+  Un plugin de Claude Code que convierte un <strong>enlace de YouTube, TikTok, Instagram o X</strong> en transcripción con marcas de tiempo y fotogramas,
+  para que Claude sepa lo que se dice <strong>y</strong> lo que se ve.
 </p>
 
 <p align="center">
-  🇬🇧 <a href="README.md">English</a>
+  <a href="https://github.com/SrPirson/webeyes/commits/main"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSrPirson%2Fwebeyes%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=versi%C3%B3n&color=d97757&style=flat-square" alt="Última versión"></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin%20%2B%20servidor%20MCP-d97757?style=flat-square" alt="Plugin de Claude Code y servidor MCP">
+  <img src="https://img.shields.io/badge/clave%20de%20API-no%20hace%20falta-3fb950?style=flat-square" alt="No hace falta clave de API">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-3fb950?style=flat-square" alt="Licencia MIT"></a>
 </p>
+
+<p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 
 <p align="center">
   <a href="#instalación"><strong>Instalación</strong></a> ·
-  <a href="#uso">Uso</a> ·
-  <a href="#opciones">Opciones</a> ·
+  <a href="#qué-puedes-pedir">Qué puedes pedir</a> ·
   <a href="#cómo-funciona">Cómo funciona</a> ·
-  <a href="#notas">Notas</a>
+  <a href="#opciones">Opciones</a> ·
+  <a href="#si-algo-falla">Si algo falla</a> ·
+  <a href="#privacidad">Privacidad</a>
 </p>
 
----
+<p align="center">
+  <img src="docs/images/demo-es.gif" alt="Claude Code ejecuta /webeyes:watch con un enlace de YouTube, recibe la transcripción y diez fotogramas, responde con los minutos y después se acerca a un plano" width="100%">
+</p>
 
-## Qué hace
+<p align="center"><sub>La transcripción y los fotogramas son la salida real de webeyes con el <a href="https://www.youtube.com/watch?v=HOfdboHvshg">tráiler de Sintel</a>. La espera está recortada.</sub></p>
 
-Pegas el enlace de un vídeo y Claude lo ve de verdad. webeyes descarga el vídeo, saca lo que se dice con marcas de tiempo y extrae fotogramas de todo el clip, para que Claude pueda resumir una charla, desgranar cómo está editado un reel, seguir un tutorial paso a paso o comprobar qué muestra realmente un vídeo. Después puede acercarse a cualquier momento sin volver a descargarlo.
+## ¿Puede Claude Code ver vídeos?
 
-## Funciones
-
-- **Cualquier web**: YouTube, TikTok, reels de Instagram, X, Twitch, Vimeo, Reddit y [más de 1000](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
-- **Transcripción con marcas de tiempo**: los subtítulos de la plataforma si los hay (al instante) y, si no, [faster-whisper](https://github.com/SYSTRAN/faster-whisper) en tu equipo, en cualquier idioma.
-- **Fotogramas**: repartidos por todo el vídeo, 10 por defecto y hasta 40 por llamada.
-- **Zoom**: vuelve a pedir un tramo (por ejemplo, del segundo 3 al 6 con 15 fotogramas): el vídeo queda en caché y no se descarga dos veces.
-- **Metadatos**: título, autor, duración, vistas, likes, fecha y descripción.
-- **Sin configurar nada**: ffmpeg, el runtime de JavaScript que necesita YouTube y Whisper se instalan solos. Solo hace falta [uv](https://docs.astral.sh/uv/).
-- **Publicaciones con sesión**: puede usar, si quieres, la sesión de tu navegador para contenido que pide iniciar sesión.
-- **Caché que se limpia sola**: los vídeos descargados se borran a los 7 días.
+Por sí solo, no: si le pasas un enlace de YouTube, no puede reproducirlo. Con webeyes pegas el enlace y preguntas. Claude recibe lo que se dice, con su minuto, y fotogramas de todo el clip, así que también responde sobre lo que nadie dice en voz alta: el texto en pantalla, los cortes, el código de un tutorial.
 
 ## Instalación
 
-Requiere [uv](https://docs.astral.sh/uv/):
+Necesitas [uv](https://docs.astral.sh/uv/). Lo demás (ffmpeg, yt-dlp, Whisper y el entorno de JavaScript que pide YouTube) se instala solo.
 
 ```bash
 # macOS / Linux
@@ -54,93 +51,116 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-Después, dentro de Claude Code:
+Después, en una terminal:
+
+```bash
+claude plugin marketplace add SrPirson/webeyes && claude plugin install webeyes@webeyes
+```
+
+Reinicia Claude Code (o escribe `/reload-plugins`) y comprueba en `/mcp` que `webeyes` está conectado.
+
+<details>
+<summary><strong>Instalar desde Claude Code, actualizar o desinstalar</strong></summary>
+
+Dentro de Claude Code, una línea cada vez:
 
 ```
 /plugin marketplace add SrPirson/webeyes
+```
+
+```
 /plugin install webeyes@webeyes
 ```
 
-Reinicia Claude Code (o ejecuta `/reload-plugins`) y comprueba en `/mcp` que `webeyes` está conectado.
-
-Desde una terminal:
-
-```bash
-claude plugin marketplace add SrPirson/webeyes
-claude plugin install webeyes@webeyes
-```
-
-**Actualizar**
+Actualizar:
 
 ```bash
 claude plugin marketplace update webeyes && claude plugin update webeyes@webeyes
 ```
 
-**Desinstalar**
+Desinstalar:
 
 ```bash
 claude plugin uninstall webeyes@webeyes
 ```
 
-## Uso
+</details>
 
-Pídeselo con tus palabras:
+## Qué puedes pedir
 
-```
-Mira este reel y dime cómo está editado: https://www.instagram.com/reel/…
-Resume esta charla y dame los momentos clave: https://www.youtube.com/watch?v=…
-¿Qué se ve en el TikTok entre el segundo 10 y el 15? https://www.tiktok.com/@…/video/…
-```
+Pídelo con tus palabras o usa `/webeyes:watch <url> [en qué fijarse]`.
 
-O usa el comando:
-
-| Comando | Hace |
+| Para | Prueba |
 | --- | --- |
-| `/webeyes:watch <url>` | Ve el vídeo y resume lo que se dice, lo que se ve y cómo está editado |
-| `/webeyes:watch <url> <enfoque>` | Lo mismo, centrado en lo que pidas, p. ej. `/webeyes:watch <url> el texto en pantalla` |
+| Charlas y pódcast | `Resume esta charla y dame los momentos clave: <url>` |
+| Tutoriales | `Sigue este tutorial y escribe el código que enseña: <url>` |
+| Reels y TikToks | `/webeyes:watch <url> cómo está editado: gancho, cortes y texto en pantalla` |
+| Un momento concreto | `¿Qué se ve entre los segundos 10 y 15? <url>` |
+| Comprobar algo | `¿De verdad dice eso? Cítalo con el minuto: <url>` |
 
-### La herramienta `watch_video`
+## Cómo funciona
+
+<p align="center">
+  <img src="docs/images/how-it-works-es.png" alt="El enlace pasa por yt-dlp, que alimenta a los subtítulos o Whisper y a ffmpeg en tu equipo; Claude recibe la transcripción y los fotogramas" width="100%">
+</p>
+
+- **Cualquier web**: YouTube, TikTok, reels de Instagram, X, Twitch, Vimeo, Reddit y [más de 1000](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
+- **Transcripción**: los subtítulos de la plataforma en español o inglés, si los hay. Si no, [faster-whisper](https://github.com/SYSTRAN/faster-whisper) transcribe en tu equipo, en cualquier idioma.
+- **Fotogramas**: 10 por defecto y hasta 40 por llamada, repartidos por todo el vídeo o por el tramo que pidas.
+- **Zoom**: el vídeo queda en caché 7 días, así que acercarse a un momento no descarga nada.
+- **Metadatos**: título, autor, duración, vistas, likes, fecha y descripción.
+
+<details>
+<summary><strong>La herramienta <code>watch_video</code></strong></summary>
+
+webeyes es un pequeño servidor MCP con una sola herramienta. Claude elige los valores; puedes pedirle otros con tus palabras.
 
 | Parámetro | Por defecto | Qué es |
 | --- | --- | --- |
 | `url` | — | Enlace del vídeo |
 | `frames` | `10` | Número de fotogramas, de 1 a 40 |
-| `start` / `end` | todo el vídeo | Tramo que se muestrea, en segundos |
-| `transcribe` | `true` | Usar Whisper cuando no hay subtítulos |
+| `start` / `end` | todo el vídeo | Tramo que se mira, en segundos |
+| `transcribe` | `true` | Usar Whisper si no hay subtítulos |
 | `width` | `768` | Ancho de los fotogramas en píxeles |
+
+</details>
 
 ## Opciones
 
-Se piden al activar el plugin; cámbialas después en `/plugin` → webeyes → configure.
+Se preguntan al activar el plugin. Puedes cambiarlas después en `/plugin` → webeyes → configurar.
 
 | Opción | Valores | Por defecto |
 | --- | --- | --- |
 | `cookies_browser` | vacío, `chrome`, `firefox`, `edge`, `brave`, `chromium`, `safari` | vacío |
 | `whisper_model` | `tiny`, `base`, `small`, `medium` | `small` |
 
-- **`cookies_browser`**: solo hace falta para publicaciones que piden iniciar sesión. yt-dlp lee en local las cookies de ese navegador para actuar como tú.
-- **`whisper_model`**: cuanto más grande, más preciso y más lento. Usa `base` si la transcripción va lenta en tu CPU.
+- **`cookies_browser`** usa la sesión iniciada de ese navegador, para publicaciones que piden entrar (Instagram, TikTok, algunos vídeos de YouTube).
+- **`whisper_model`**: cuanto más grande, más preciso y más lento. Usa `base` si transcribir va lento en tu procesador.
 
-## Cómo funciona
+## Si algo falla
 
-```
-URL ──▶ yt-dlp ──▶ vídeo (≤720p, en caché 7 días)
-                     ├──▶ subtítulos ─── o ──▶ faster-whisper ──▶ transcripción con tiempos
-                     └──▶ ffmpeg ──▶ fotogramas
-                                                    └──▶ Claude: metadatos + transcripción + imágenes
-```
+**«Sign in to confirm you're not a bot»**, o no se descarga una publicación de Instagram o TikTok.
+Pon en `cookies_browser` un navegador donde tengas la sesión iniciada.
 
-webeyes es un pequeño servidor MCP en Python que lanza uv, y uv instala sus dependencias la primera vez. Whisper va en un script aparte que solo se instala la primera vez que un vídeo sin subtítulos necesita transcripción, así que el servidor arranca en un segundo.
+**«Requested format is not available»**, o hoy falla una web que ayer funcionaba.
+Las plataformas cambian a menudo y yt-dlp se pone al día rápido. Reinicia Claude Code: webeyes busca la última versión de yt-dlp cada vez que arranca.
 
-## Notas
+**El primer vídeo tarda.**
+La primera vez se instalan las dependencias (~100 MB), y el primer vídeo sin subtítulos descarga además el modelo de Whisper. Los siguientes se ahorran las dos cosas.
 
-- **La primera vez va más lenta**: el primer vídeo instala las dependencias (~100 MB) y el primero sin subtítulos descarga además el modelo de Whisper. Después, un reel tarda unos segundos.
-- **Contexto**: cada fotograma ocupa contexto. El valor por defecto va bien para reels; en vídeos largos Claude lee primero la transcripción y luego pide fotogramas solo donde importan.
-- **Caché**: `~/.cache/webeyes` (o `$WEBEYES_CACHE`).
-- **Si una web deja de funcionar**: las plataformas cambian a menudo y yt-dlp se pone al día rápido. Ejecuta `uv cache clean` y reinicia Claude Code para tener la última versión.
-- **Privacidad**: todo se ejecuta en tu equipo. A Claude solo le llegan la transcripción y los fotogramas, como parte de tu conversación. Las cookies solo se envían a la web de la que sale el vídeo, igual que hace tu navegador.
-- Descargar contenido puede ir contra las condiciones de algunas plataformas. Usa webeyes con contenido que puedas ver y analizar.
+**Llena el contexto.**
+Cada fotograma ocupa contexto. En vídeos largos, pídele a Claude que lea primero la transcripción y mire después solo las partes que importan.
 
----
+## Privacidad
 
-**Autor:** [SrPirson](https://github.com/SrPirson) · Licencia MIT
+Descargar, transcribir y sacar fotogramas ocurre en tu equipo. No hay clave de API, cuenta ni telemetría. La transcripción y los fotogramas llegan a Claude como parte de tu conversación, y las cookies, si las activas, solo van a la web de la que sale el vídeo. La caché está en `~/.cache/webeyes` (o `$WEBEYES_CACHE`).
+
+Descargar puede ir contra las condiciones de algunas plataformas. Usa webeyes con contenido que tengas permiso para ver y analizar.
+
+## Más
+
+¿Has encontrado un fallo o una web que no va? [Abre una incidencia](https://github.com/SrPirson/webeyes/issues). Si webeyes te sirve, una ⭐ ayuda a que otros lo encuentren.
+
+Del mismo autor: [Cabina](https://github.com/SrPirson/cabina), el consumo de Claude Code siempre a la vista.
+
+[MIT](LICENSE) © [SrPirson](https://github.com/SrPirson). Fotogramas de las imágenes: [Sintel](https://durian.blender.org), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
