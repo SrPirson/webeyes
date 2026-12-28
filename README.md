@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SrPirson/webeyes/commits/main"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSrPirson%2Fwebeyes%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=d97757&style=flat-square" alt="Latest version"></a>
+  <a href="https://github.com/SrPirson/webeyes/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSrPirson%2Fwebeyes%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=d97757&style=flat-square" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/Claude%20Code-plugin%20%2B%20MCP%20server-d97757?style=flat-square" alt="Claude Code plugin and MCP server">
   <img src="https://img.shields.io/badge/API%20key-not%20needed-3fb950?style=flat-square" alt="No API key needed">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square" alt="MIT license"></a>
